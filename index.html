@@ -1,0 +1,566 @@
+<!doctype html><html lang="en-GB"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Splitnote · Bill splitter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f5;color:#242522;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;--line:#e4e4dd;--accent:#ff6029}header{background:white;border-bottom:1px solid var(--line)}nav,main{max-width:1120px;margin:auto;padding:0 24px}nav,.row,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:76px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750;display:flex;align-items:center;gap:9px;margin-right:auto}.bar{justify-content:space-between}.row>*{flex:1;min-width:0}button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #dcded7;background:white;color:inherit;padding:11px 13px;min-width:0}button{cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}button:hover{background:#f5f4ef;border-color:#abaea3}button:disabled{opacity:.45;cursor:default}button svg{width:19px;height:19px}input,select,textarea{width:100%;font-weight:450;font-size:16px}input:focus,select:focus,button:focus-visible{outline:2px solid #ff966c;outline-offset:2px}label{display:block;font-size:13px;font-weight:600;margin:16px 0 0}label input,label select{margin-top:6px}.plain{border:0;background:transparent;padding:8px}.primary{background:#262723;color:white;border-color:#262723;padding:14px 20px}.primary:hover{background:#44463f}.wide{width:100%}small,p,.muted{color:#70736b;font-size:14px;font-weight:400}p{margin:6px 0 22px}h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.04em}h1{font-size:34px}h2{font-size:23px}h3{font-size:18px}.card,dialog{border:1px solid var(--line);border-radius:20px;background:white;padding:24px;box-shadow:0 4px 10px #29291a04}.wizard{display:grid;grid-template-columns:34% 66%;max-width:940px;margin:6vh auto 18px;padding:0;overflow:hidden;box-shadow:0 12px 42px #42382008}.side{background:#ffecde;padding:42px 32px 10px;display:flex;flex-direction:column}.art{margin:auto -22px 0;width:calc(100% + 44px)}.step{display:flex;gap:14px;align-items:center;font-weight:600;color:#836f63;position:relative;margin-bottom:30px}.step i,.num{display:grid;place-items:center;width:34px;height:34px;font:600 14px Arial;border-radius:50%;border:1px solid #d8bead}.step+.step:before{content:'';height:23px;width:1px;background:#d9b9a4;position:absolute;top:-27px;left:17px}.active{color:#242522}.active i,.num{background:var(--accent);border:none;color:#22180f}.form{padding:44px 50px}.choices{margin:24px 0 20px}.choice{display:block;text-align:left;padding:15px}.choice svg{display:block;margin-bottom:10px;width:23px;height:23px}.choice small{display:block;font-size:13px;margin-top:2px}.selected{background:#fff6ef;border-color:#ff652c;box-shadow:inset 0 0 0 .5px #ff652c}.selected svg{color:#e04b13}.money{display:flex;align-items:center;border:1px solid #dcded7;border-radius:12px;margin-top:6px}.money input,.money select{border:0;margin:0;background:transparent}.money input{font-size:30px;font-weight:600;letter-spacing:-1px}.money select{width:100px;border-left:1px solid var(--line);border-radius:0;font-size:15px}.foot{margin-top:28px}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:16px;margin:18px 0}.line{border-top:1px solid var(--line);padding:13px 0;margin-top:12px}.good,.warn{padding:10px 14px;border-radius:10px;font-size:14px;background:#e3f6eb;color:#156341}.warn{background:#fff0de;color:#964012}.big{font-size:27px;font-weight:650;letter-spacing:-1px}.item select{width:auto;max-width:100%}.item{cursor:grab}.drop{outline:2px dashed coral}.card,.bar>*{min-width:0;overflow-wrap:anywhere}dialog{width:min(490px,94vw);max-height:90dvh;color:inherit}dialog::backdrop{background:#21252066}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 "Segoe UI",sans-serif}summary{cursor:pointer;font-weight:600;margin-top:18px}main{padding-bottom:50px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:12px;z-index:20}#print{display:none}
+textarea{resize:vertical;margin-top:6px}[hidden]{display:none!important}.money.small input{font-size:20px}.person{display:grid;grid-template-columns:1fr 92px 40px;gap:9px;align-items:end}.person .plain{height:46px}.tick{display:flex;align-items:center;gap:9px;margin:0}input[type=checkbox]{width:19px;height:19px;margin:0;flex:none;accent-color:var(--accent)}form>.tick{margin-top:16px}.what{display:flex;gap:12px;align-items:flex-start}.what input{margin-top:3px}.bulk{background:#f8f8f5;border-radius:12px;padding:10px 14px}.bulk select{width:auto}.split{display:block;margin-top:6px}.alt{display:block;font-size:15px;letter-spacing:0;font-weight:500}.note{white-space:pre-wrap;margin-bottom:0}.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;letter-spacing:0;padding:3px 10px;border-radius:20px;background:#e3f6eb;color:#156341;vertical-align:middle}.chip svg{width:15px;height:15px}.sDraft{background:#eeeee8;color:#5d6058}.sOpen{background:#fff0de;color:#964012}.links{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 12px}.links button{padding:7px 11px;font-size:13px}.tabs .selected{background:#fff6ef}.line select{width:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:right;padding:9px 0 9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:13px;color:#70736b;font-weight:600}tfoot td{font-weight:700;border:0}.scroll{overflow-x:auto}.scroll td:not(:first-child){white-space:nowrap}
+.inv{border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}.inv small{display:block}.inv .top{align-items:flex-start}.inv .right{text-align:right}.inv td:last-child{white-space:nowrap}.inv .biz{font-size:18px}.inv .top small:first-of-type{white-space:pre-wrap}.sticky{display:none}.tiles{grid-template-columns:repeat(4,1fr);margin-top:0}.scroll td:first-child{overflow-wrap:normal;min-width:70px}
+@media(max-width:740px){main,nav{padding:0 13px 24px}nav{gap:4px;padding-bottom:0;height:64px}nav span{display:none}.wizard{display:block;margin-top:20px}.side{padding:18px;flex-direction:row;justify-content:space-between}.step{font-size:12px;gap:6px;margin:0}.step i{width:24px;height:24px;font-size:12px}.step+.step:before,.art{display:none}.form,.card:not(.wizard){padding:20px}.choice{padding:12px 9px}.choice small{font-size:12px}h1{font-size:28px}.row{gap:9px}.dates{display:block}.bar{gap:8px}.big{font-size:23px}.item select{max-width:145px}button{padding:10px}.brand{font-size:20px}}
+@media(max-width:740px){.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;background:white;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;z-index:10;box-shadow:0 -4px 14px #29291a10}.sticky small{font-size:12px}.sticky div>small:first-child{display:block}.sticky .primary{padding:11px 18px}.tiles{grid-template-columns:1fr 1fr}.tiles .big{font-size:19px}main:has(.sticky){padding-bottom:110px}.toast{bottom:90px}.scroll table{font-size:13px}.item .bar>div:last-child{width:100%;display:flex;gap:7px}.item .bar select{flex:1;max-width:none;min-width:0}}
+@media print{body{background:white}.inv{border:0;padding:0;margin:0;break-after:page}.inv:last-child{break-after:auto}header,main,dialog,.toast{display:none!important}dialog::backdrop{background:none}#print{display:block}}
+.tool{display:inline-flex;width:40px;height:40px;padding:0;vertical-align:middle}.tool svg{width:19px;height:19px}.tool.trash:hover,.tool.trash:focus-visible{color:#b12e1d;background:#fff2ed;border-color:#eebeb4}.tool.add{background:#272822;color:white}.tool.add:hover{background:#45463f}.menu{display:grid;gap:9px;margin-top:18px}.menu button{justify-content:flex-start;padding:14px}.terms h3{margin-top:22px;color:#9d3d14;font-size:16px}.terms dl{margin:6px 0}.terms dl div{padding:10px 0;border-bottom:1px solid var(--line)}.terms dt{font-weight:650}.terms dd{margin:3px 0;color:#555850;font-size:14px}.terms section[hidden],.terms div[hidden]{display:none}dialog input[type=search]{margin-top:12px}#nav{display:flex;align-items:center;gap:4px}.step{white-space:nowrap}button svg{pointer-events:none}
+@media(max-width:900px){nav span{display:none}#nav{gap:0}#nav button{width:36px;height:40px;padding:6px}.step{white-space:normal}}
+@media(max-width:500px){.side{padding:14px 10px;gap:6px}.step{flex-direction:column;font-size:11px;text-align:center}.item select{max-width:128px}.brand{gap:5px;font-size:18px}.brand svg{width:27px}.person button.tool{width:34px}.item .tool{width:36px}nav{padding-inline:9px}}
+@media(max-width:350px){#nav button{width:31px}.brand{font-size:16px}.brand svg{width:22px}}
+.tips{display:none}
+.money input::placeholder{font-size:16px;letter-spacing:normal;font-weight:400}
+@media(min-width:741px){
+.tips{display:block;margin:auto 0;padding:16px 0 28px;border-top:1px solid #edcbb2;color:#613b27}
+.side .art{margin-top:0}
+.tipHead{display:flex;align-items:center;gap:7px;font-weight:650;font-size:14px;color:#94401b}
+#tipToggle{margin-left:auto;background:transparent;color:#80533c;border:0;padding:6px}
+#tipToggle[hidden]{display:none}
+#tipToggle:hover{background:#f8dbc7}
+#tipToggle svg{width:16px;height:16px}
+.tipBody{display:grid;margin-top:7px}
+.tipBody p{grid-area:1/1;margin:0;font-size:15px;line-height:1.55;color:#613e2c;opacity:0;pointer-events:none}
+.tipBody p[aria-hidden=false]{opacity:1;pointer-events:auto}
+}
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
+.tipBody p{transition:opacity .45s ease-out}
+.tipBody p[aria-hidden=false]{transition:opacity .55s ease-in .45s}
+}
+.totalLine{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-size:16px}
+.paidTick{cursor:pointer;width:fit-content;min-height:34px;font-size:15px}
+#paidMore{border:0;padding:0;margin:0;min-width:0}
+#paidMore>label:first-child{margin-top:10px}
+#paidMore small,#due:not(:empty){display:block;margin-top:8px}
+#manual,#rates{display:flow-root}
+@media(prefers-reduced-motion:no-preference){
+ details{interpolate-size:allow-keywords}
+ details::details-content{height:0;overflow:clip;opacity:0;transition:height 300ms ease,opacity 300ms ease,content-visibility 300ms allow-discrete}
+ details[open]::details-content{height:auto;opacity:1}
+}
+.person{min-width:0;grid-template-columns:minmax(0,1fr) 92px 40px}
+.person label{min-width:0}
+.person.exiting{overflow:hidden;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ dialog.entryMenu{opacity:0;transform:translateY(-16px);transition:opacity 300ms ease,transform 300ms ease,display 300ms allow-discrete,overlay 300ms allow-discrete}
+ dialog.entryMenu[open]{opacity:1;transform:none}
+ dialog.entryMenu::backdrop{opacity:0;transition:opacity 300ms ease,display 300ms allow-discrete,overlay 300ms allow-discrete}
+ dialog.entryMenu[open]::backdrop{opacity:1}
+ @starting-style{dialog.entryMenu[open],dialog.entryMenu[open]::backdrop{opacity:0}dialog.entryMenu[open]{transform:translateY(-16px)}}
+}
+</style>
+<header><nav><div class=brand><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#ff6029"/><path d="M9 24V15Q9 11 13 11H24M17 24V20Q17 16 21 16H25" fill="none" stroke="#231e19" stroke-width="3.4" stroke-linecap="round"/></svg>Splitnote</div><div id=nav></div></nav></header><main></main><dialog></dialog><div id=print></div>
+<template id=art><svg class=art viewBox="0 0 320 300" fill="none" stroke="#28231e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M15 224C-4 154 316 225 301 129S124 19 68 76S12 152 59 175" stroke="#df8959" stroke-dasharray="4 7"/>
+<g transform="rotate(13 190 158)"><rect x="114" y="68" width="148" height="185" rx="14" fill="#262420"/><rect x="110" y="61" width="148" height="185" rx="14" fill="#ff652c"/><path d="M130 102H238M130 112H238" stroke-width="4"/></g>
+<g transform="rotate(-13 142 148)"><path fill="#fffdf5" d="M66 46L76 53L86 46L96 53L106 46L116 53L126 46L136 53L146 46L156 53L166 46L176 53L186 46L196 53L206 46V238L196 231L186 238L176 231L166 238L156 231L146 238L136 231L126 238L116 231L106 238L96 231L86 238L76 231L66 238Z"/>
+<circle cx="136" cy="91" r="21" fill="#ffb784"/><path d="M143 83C128 76 124 91 136 91S144 106 129 99M136 78V104" stroke-width="3"/><path d="M86 132H143M171 132H186M86 149H126M171 149H186M86 166H139M171 166H186M86 206H114M155 206H186" stroke-width="4"/><path d="M86 186H186" stroke-dasharray="3 5"/></g>
+<circle cx="227" cy="217" r="40" fill="#28231e"/><circle cx="224" cy="212" r="40" fill="#ffce57"/><path d="M224 231V215L208 197M224 215L240 197M208 209V197H220M228 197H240V209" stroke-width="4"/><path d="M247 19V47M233 33H261M29 192V212M19 202H39"/></svg></template>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog')
+const KEY='splitnote.v1',SKEY='splitnote.settings',curr=['USD','MVR']
+const methods=['Equal','By item','Percentage','Amounts','Per person']
+const modes=['Accommodation','Restaurant','Travel','General']
+const categories=[[],['Food','Drink','Shared dish','Other'],['Transfer','Ticket','Activity','Other'],[]]
+const vias=['Bank transfer','Cash','Card','Other']
+// Item split codes: 0 and up = one bill, -1 unassigned, then the shared methods below
+const EQUAL=-2,SHARES=-3,PERCENT=-4,EXACT=-5,HEADS=-6
+const shareNames={[EQUAL]:'Equal',[HEADS]:'Per person',[PERCENT]:'Percentage',[EXACT]:'Amounts',[SHARES]:'Shares'}
+// Payment codes: 0 and up = one bill, -1 proportional, -2 equal, -3 manual
+const payNames=['Proportional','Equal','Manual']
+const payCode=k=>k<3?-1-k:k-3,payIndex=to=>to<0?-1-to:to+3
+
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll("'",'&#39;').replaceAll('>','&gt;')
+const icons={add:'M12 5v14M5 12h14',edit:'M14 5l5 5M4 15L16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z',duplicate:'M9 9h12v12H9zM5 15H3V3h12v2',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',more:'M5 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2M19 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2',info:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 11v6M12 7v.4',history:'M3 4v6h6 M3 10a9 9 0 1 1 1 7 M12 7v5l4 2',settings:'M3 6h7m4 0h7M3 18h11m4 0h3 M10 3h4v6h-4zM14 15h4v6h-4z',quick:'M14 2 4 14h7l-1 8 10-12h-7z',detail:'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 10h6M9 14h4',arrow:'M4 12h16m-6-6 6 6-6 6',undo:'M9 14 4 9l5-5 M4 9h10a6 6 0 0 1 0 12h-3',lock:'M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3'}
+const icon=k=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+icons[k]+'"/></svg>'
+const sum=a=>a.reduce((x,y)=>x+y,0),cents=v=>Math.round(Number(v)*100+1e-7)
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
+const niceDate=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):''
+const num=(v,d='')=>v===''||v==null||!Number.isFinite(+v)?d:+v
+const str=(v,n=300)=>typeof v=='string'||typeof v=='number'?String(v).slice(0,n):''
+const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:''
+const nums=(a,n)=>Array.from({length:n},(_,i)=>num(a?.[i],0))
+const pickCur=c=>curr.includes(c)?c:'USD'
+
+/* ---------- storage ---------- */
+let db=[],b,S,step=0,view='USD',both=false,err=false,picked=new Set(),undoStack=[],lastSaved='',lastTyped=0
+const bizKeys=['name','address','phone','email','tin','payTo']
+const cleanBiz=x=>Object.fromEntries(bizKeys.map(k=>[k,str(x?.[k],500)]))
+function cleanSettings(x={}){return {fx:num(x.fx)>0?+x.fx:15.42,sc:num(x.sc,10),gst:num(x.gst,17),green:num(x.green),cur:pickCur(x.cur),dec:[0,1,2].includes(x.dec)?x.dec:2,prefix:x.prefix==null?'INV-':str(x.prefix,20),next:Math.max(1,Math.floor(num(x.next,1))),biz:cleanBiz(x.biz)}}
+// Rebuilds a bill field by field. Upgrades bills from the earlier version and rejects damaged imports.
+function clean(x){
+ if(!x||!Array.isArray(x.people)||x.people.length<2||!Array.isArray(x.items)||!Array.isArray(x.pay)||!methods[x.method]||!curr.includes(x.cur))throw Error('bad bill')
+ const n=x.people.length,mode=Number.isInteger(x.mode)&&modes[x.mode]?x.mode:0
+ const code=(v,min)=>Number.isInteger(+v)&&+v>=min&&+v<n?+v:-1
+ const o={id:num(x.id,Date.now()),mode,title:str(x.title),ref:str(x.ref),total:num(x.total),cur:x.cur,fx:num(x.fx)>0?+x.fx:15.42,sc:num(x.sc,10),gst:num(x.gst,17),green:num(x.green),dec:[0,1,2].includes(x.dec)?x.dec:2,
+  start:day(x.start),end:day(x.end),date1:day(x.date1),date2:day(x.date2),date3:day(x.date3),table:str(x.table),route:str(x.route),note:str(x.note),notes:str(x.notes,3000),
+  detail:!!x.detail,method:x.method,ready:!!x.ready,people:x.people.map(p=>str(p,70)),guests:Array.from({length:n},(_,i)=>num(x.guests?.[i]??x.weights?.[4]?.[i])),weights:{}}
+ for(const m of [2,3])if(Array.isArray(x.weights?.[m]))o.weights[m]=nums(x.weights[m],n)
+ o.items=x.items.map(i=>{
+  const kind=[0,1,2].includes(+i.kind)?+i.kind:0,split={}
+  for(const k of [SHARES,PERCENT,EXACT]){const a=i.split?.[k]??(k==SHARES?i.parts:null);if(Array.isArray(a))split[k]=nums(a,n)}
+  return {kind,name:str(i.name,100),rate:num(i.rate,0),cur:pickCur(i.cur),qty:num(i.qty,1),guests:num(i.guests,1),local:+i.local==1?1:0,category:str(i.category,40),tax:+i.tax==1?1:0,sc:num(i.sc),gst:num(i.gst),to:code(i.to,HEADS),split}})
+ if(mode&&o.items.some(i=>i.kind==1))throw Error('bad bill')
+ o.pay=x.pay.map(p=>({amount:num(p.amount,0),cur:pickCur(p.cur),date:day(p.date),via:vias.includes(p.via)?p.via:'',ref:str(p.ref,100),to:code(p.to,-3),parts:nums(p.parts,n),first:!!p.first}))
+ o.invs=Array.from({length:n},(_,i)=>x.invs?.[i]?.no?{no:str(x.invs[i].no,60),date:day(x.invs[i].date)}:null)
+ o.status=x.status=='final'&&o.invs.every(Boolean)?'final':'open';o.rev=num(x.rev,0);o.biz=x.biz?cleanBiz(x.biz):null
+ return o}
+function loadBills(){const out=[];let raw=[];try{raw=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return db}
+ for(const x of Array.isArray(raw)?raw:[])try{out.push(clean(x))}catch{}return out}
+function loadSettings(){try{return cleanSettings(JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch{return cleanSettings(S||{})}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));err=false}catch{err=true;const s=$('#status');if(s)s.textContent='Storage unavailable. Export a backup before closing.'}}
+function saveSettings(){write(SKEY,S)}
+function save(typing=false){
+ const now=JSON.stringify(b);if(now===lastSaved)return
+ if(!(typing&&Date.now()-lastTyped<1200)){undoStack.push(lastSaved);if(undoStack.length>60)undoStack.shift()}
+ lastTyped=typing?Date.now():0;lastSaved=now
+ if(!err)db=loadBills()                       // re-read so a second tab's bills are kept
+ db=[b,...db.filter(x=>x.id!==b.id)];write(KEY,db);undoBtn()}
+function undo(){if(!undoStack.length)return;b=JSON.parse(undoStack.pop());lastSaved=JSON.stringify(b);lastTyped=0;db=[b,...db.filter(x=>x.id!==b.id)];write(KEY,db);picked.clear();if(!b.ready&&step==2)step=1;if(dlg.open)dlg.close();render();toast('Last change undone')}
+function undoBtn(){const u=$('#undo');if(u)u.disabled=!undoStack.length}
+function toast(t){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();undo()}})
+
+function fresh(){return {id:Date.now(),mode:0,title:'',ref:'',total:'',cur:S.cur,fx:S.fx,sc:S.sc,gst:S.gst,green:S.green,dec:S.dec,start:'',end:'',date1:'',date2:'',date3:'',table:'',route:'',note:'',notes:'',detail:false,method:0,people:['Split 01','Split 02'],guests:['',''],items:[],pay:[],weights:{},invs:[null,null],status:'open',rev:0,biz:null,ready:false}}
+function openBill(x){b=structuredClone(x);view=b.cur;both=false;step=b.ready?2:0;picked.clear();undoStack=[];lastSaved=JSON.stringify(b);dlg.close();render();scrollTo(0,0)}
+const locked=()=>b.status=='final',current=()=>b.mode
+const byId=id=>db.find(x=>x.id===id)
+
+/* ---------- form helpers ---------- */
+const opts=(list,v)=>list.map((t,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+esc(t)+'</option>').join('')
+const field=(label,k,v='',type='text',extra='')=>'<label>'+label+'<input name="'+k+'" type="'+type+'" value="'+esc(v)+'" '+(type=='number'?'step="0.01" ':'')+hint(label,k,type,extra)+extra+'></label>'
+const area=(label,k,v='',extra='')=>'<label>'+label+'<textarea name="'+k+'" rows=2 '+extra+'>'+esc(v)+'</textarea></label>'
+const select=(label,k,list,v,extra='')=>'<label>'+label+'<select name="'+k+'" '+extra+'>'+opts(list,v)+'</select></label>'
+const currency=c=>select('Currency','cur',curr,curr.indexOf(c))
+function popup(title,html,fn,action='Save'){
+ dlg.classList.toggle('entryMenu',title==='Choose an entry')
+ dlg.innerHTML='<div class=bar><h2>'+title+'</h2><button class=plain onclick="dlg.close()" aria-label="Close">✕</button></div><form>'+html+(fn?'<button class="primary wide foot">'+action+'</button>':'')+'</form>'
+ dlg.querySelector('form').onsubmit=e=>{e.preventDefault();if(fn&&fn(Object.fromEntries(new FormData(e.target)))!==false){dlg.close();save();render()}}
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('close',()=>{if(b&&step==2)render()})
+
+/* ---------- calculation (whole cents, in the bill's currency) ---------- */
+const nights=()=>b.mode?0:Math.max(0,(Date.parse(b.end)-Date.parse(b.start))/86400000)||0
+const nightText=()=>nights()+(nights()==1?' night':' nights')
+const convert=(n,c=b.cur,t=view)=>c==t?n:Math.round(n*(c=='USD'?b.fx:1/b.fx)+1e-8)
+const money=(n,c=view)=>c+' '+(n/100).toLocaleString('en-GB',{minimumFractionDigits:b.dec,maximumFractionDigits:b.dec}).replace(/^-(?=[0.,]*$)/,'')
+const show=n=>money(convert(n)),other=()=>view=='USD'?'MVR':'USD'
+const dual=n=>show(n)+(both?' / '+money(convert(n,b.cur,other()),other()):'')
+const dualHtml=n=>show(n)+(both?'<small class=alt>'+money(convert(n,b.cur,other()),other())+'</small>':'')
+function divide(n,w){const s=sum(w);if(!s)return w.map(()=>0);const a=w.map(x=>Math.abs(n)*x/s),r=a.map(Math.floor),order=a.map((x,i)=>i).sort((i,j)=>(a[j]-r[j])-(a[i]-r[i]));for(let i=0,k=Math.abs(n)-sum(r);i<k;i++)r[order[i]]++;return r.map(x=>n<0?-x:x)}
+const rate=(x,k)=>x[k]===''||x[k]==null?b[k]:x[k]
+const taxed=x=>x.kind==1||(x.kind==0&&x.tax==1)
+const tag=x=>x.kind==2?(x.rate<0?'Discount · ':'Extra charge · ')+x.name:x.category&&x.kind==0?x.category+' · '+x.name:x.name
+// Guest count typed for a bill, or the guests in rooms given to it, or 1
+const autoGuests=i=>sum(b.items.filter(x=>x.kind==1&&x.to==i).map(x=>x.guests))||1
+const heads=()=>b.people.map((_,i)=>b.guests[i]===''||b.guests[i]==null?autoGuests(i):+b.guests[i])
+function line(x){
+ const room=x.kind==1,q=room?nights():+x.qty,g=room&&x.local==1?convert(cents(b.green)*x.guests*q,'USD',b.cur):0,gross=convert(cents(x.rate)*q,x.cur,b.cur)
+ const before=taxed(x)?Math.round(gross/(1+rate(x,'gst')/100)):gross,base=taxed(x)?Math.round(before/(1+rate(x,'sc')/100)):gross
+ return {base,service:before-base,tax:gross-before,g,total:gross+g,q}}
+function itemShares(x,n,issues){
+ const zero=b.people.map(()=>0)
+ if(x.to>=0)return zero.map((_,i)=>x.to==i?n:0)
+ if(x.to==EQUAL)return divide(n,zero.map(()=>1))
+ if(x.to==HEADS){if(!sum(heads()))issues.push('Enter a guest count');return divide(n,heads())}
+ const w=nums(x.split?.[x.to],zero.length)
+ if(x.to==SHARES){if(!sum(w))issues.push(tag(x)+' needs shares');return divide(n,w)}
+ if(x.to==PERCENT){const p=sum(w.map(cents));if(p!=10000)issues.push(tag(x)+': '+percentageNotice(p));return p?divide(Math.round(n*p/10000),w):zero}
+ if(x.to==EXACT){const a=w.map(cents),d=n-sum(a);if(d)issues.push(tag(x)+': exact amounts are '+show(Math.abs(d))+(d>0?' short':' over'));return a}
+ issues.push(tag(x)+' is unassigned');return zero}
+function amountsIn(alloc,c){const conv=convert(sum(alloc),b.cur,c);return alloc.some(x=>x<0)?alloc.map(x=>convert(x,b.cur,c)):divide(conv,alloc)}
+const percentageNotice=p=>p<10000?(10000-p)/100+'% left to assign':'Over by '+(p-10000)/100+'%'
+function calculate(){
+ const zero=b.people.map(()=>0),target=cents(b.total),rows=b.items.map(line),issues=[],itemTotal=sum(rows.map(r=>r.total))
+ let alloc=[...zero],parts=[]
+ if(b.items.length&&itemTotal!=target)issues.push('Items are '+show(Math.abs(target-itemTotal))+(itemTotal<target?' below':' above')+' the original')
+ if(b.items.some(x=>x.kind==1)&&!nights())issues.push('Add stay dates in Original bill')
+ if(b.items.some(x=>x.kind==1&&x.local==1)&&b.green==='')issues.push('Set Green Tax in Settings')
+ const w=b.method==4?heads():nums(b.weights[b.method],zero.length)
+ if(b.method==1){if(!rows.length)issues.push('Add rooms or items to split');parts=b.items.map((x,j)=>itemShares(x,rows[j].total,issues));parts.forEach(p=>alloc=alloc.map((v,i)=>v+p[i]))}
+ else if(b.method==3)alloc=w.map(cents)
+ else if(b.method==2){const pct=sum(w.map(cents));if(pct!=10000)issues.push(percentageNotice(pct));alloc=divide(Math.round(target*pct/10000),w)}
+ else{if(b.method==4&&!sum(w))issues.push('Enter a guest count');alloc=divide(target,b.method==4?w:zero.map(()=>1))}
+ const diff=target-sum(alloc);if(diff)issues.push(diff>0?show(diff)+' left to split':'Over by '+show(-diff))
+ if(alloc.some(x=>x<0))issues.push('A bill has a negative total')
+ const weight=alloc.some(x=>x)?alloc.map(Math.abs):zero.map(()=>1),run={[-1]:0,[-2]:0}
+ // Shared payments are divided on their running total so cents never drift between bills
+ const payShares=b.pay.map(p=>{const n=convert(cents(p.amount),p.cur,b.cur)
+  if(p.to>=0)return zero.map((_,i)=>i==p.to?n:0)
+  if(p.to==-3){const a=nums(p.parts,zero.length).map(cents);if(sum(a)!=cents(p.amount))issues.push('A manual payment split doesn’t add up to '+money(cents(p.amount),p.cur));return sum(a)==cents(p.amount)?divide(n,a):a.map(v=>convert(v,p.cur,b.cur))}
+  const ws=p.to==-1?weight:zero.map(()=>1),old=divide(run[p.to],ws);run[p.to]+=n;return divide(run[p.to],ws).map((v,i)=>v-old[i])})
+ const paid=zero.map((_,i)=>sum(payShares.map(p=>p[i]))),payments=sum(b.pay.map(p=>convert(cents(p.amount),p.cur,b.cur)))
+ const amounts=amountsIn(alloc,view),alt=amountsIn(alloc,other())
+ const displayed=parts.map(a=>a.map(x=>convert(x)));if(parts.length)alloc.forEach((_,i)=>{const k=parts.findIndex(a=>a[i]!==0);if(k>=0)displayed[k][i]+=amounts[i]-sum(displayed.map(a=>a[i]))})
+ return {target,rows,itemTotal,alloc,parts,displayed,amounts,alt,paid,payShares,payments,issues:[...new Set(issues)],diff}}
+function taxOf(c,i){const t={base:0,service:0,tax:0,g:0};c.parts.forEach((p,j)=>{const r=c.rows[j],w=p.map(Math.abs);let rest=p[i];for(const k of ['service','tax','g']){const v=divide(r[k],w)[i];t[k]+=v;rest-=v}t.base+=rest});return t.service||t.tax||t.g?t:null}
+const balance=n=>n==0?'Paid in full':show(Math.abs(n))+(n>0?' outstanding':' overpaid')
+const amountText=(c,i)=>money(c.amounts[i])+(both?' / '+money(c.alt[i],other()):'')
+const breakdown=r=>'Base '+show(r.base)+' · Service '+show(r.service)+' · T-GST '+show(r.tax)+' · Green Tax '+show(r.g)
+function shareNote(x,i){if(x.to>=0)return '';const w=nums(x.split?.[x.to],b.people.length);return x.to==EQUAL?'equal share':x.to==HEADS?heads()[i]+' of '+sum(heads())+' guests':x.to==PERCENT?w[i]+'%':x.to==SHARES?w[i]+' of '+sum(w)+' shares':'agreed amount'}
+
+/* ---------- setup screens ---------- */
+const glossaryGroups=[
+['Basics',[
+['Party','The person, group or business responsible for a split.'],
+['Bill','The original expense before you split it. Enter the full amount, including any taxes and discounts.'],
+['Split','Each party’s portion of the bill.'],
+['Item','A single entry on the bill, such as a room, meal or transfer. Enter each room separately.'],
+['Payment','Money received or settled. Record each payment once, then choose which splits it covers.'],
+['Invoice','A numbered document for one split. Confirm the bill to issue an invoice for each party.'],
+['Reference','A code that links a bill or payment to a booking, receipt or transfer.'],
+['Quick','Enter the total without listing individual items.'],
+['Detailed','List rooms or items. Their combined amount must match the original bill.']]],
+['Splitting',[
+['Equal','Divide the amount equally. Any spare cent or laari goes to one of the splits so the total stays correct.'],
+['By item','Choose how to divide each item. You can assign a room to one party and share a transfer equally.'],
+['Percentage','Enter a percentage for each party. Together they must add up to 100%.'],
+['Amounts','Enter the exact amount for each party in the currency shown. The amounts must add up to the total.'],
+['Shares','Divide an item by relative weights. For example, 2 shares and 1 share divide $90 into $60 and $30. Use 0 to exclude a party.'],
+['Per person','Divide by the number of guests in each split. Blank counts use rooms assigned to that party, or one guest if none are assigned.'],
+['Proportional','Distribute a payment according to each party’s portion of the bill. A 60/40 split divides a $100 payment into $60 and $40.'],
+['Manual','Enter the amount of a payment that each party receives credit for.']]],
+['Totals',[
+['Allocation','How a payment is divided between parties. Choose one party, equal shares, proportional shares or manual amounts.'],
+['Assigned','The amount already divided between parties.'],
+['Unassigned','An item still needs a split. Select a party or choose a sharing method.'],
+['Left to split','The amount still needed to reach the bill total.'],
+['Over by','The amount assigned above the bill total. Reduce one or more splits.'],
+['Outstanding','The amount still due after payments.'],
+['Overpaid','The amount paid above the total due.'],
+['Balance','The total less payments. A negative balance means the party has overpaid.'],
+['Discount','Reduces the item total. Enter a positive amount and a reason. The original bill total stays unchanged.'],
+['Extra charge','Increases the item total. Enter a positive amount and a reason. The original bill total stays unchanged.']]],
+['Rates and taxes',[
+['Service','A service charge included in the room rate. The percentage comes from Settings unless you change it for the item.'],
+['T-GST','Tourism Goods and Services Tax. Splitnote applies the percentage to the base price plus service. Room rates already include both.'],
+['Green Tax','An extra amount in USD per foreign guest per night. Local guests pay zero. Set the rate in Settings.'],
+['Exchange rate','The number of Maldivian rufiyaa (MVR) for one US dollar (USD). Changing the display currency keeps your original entries.'],
+['TIN','Taxpayer Identification Number. Enter it under Business if you want it on invoices.']]],
+['Records',[
+['Draft','A bill you have started but have yet to finish setting up.'],
+['Open','A bill you can still change before confirming it.'],
+['Final','A confirmed bill with numbered invoices. Payments can still be recorded. Unlock the bill to change its items or splits.'],
+['Revision','An edit after confirmation. The invoices keep their numbers and show a revision number.'],
+['CSV','A table you can open in a spreadsheet. Use a backup to restore bills in Splitnote.'],
+['Backup','A JSON file with your saved bills and settings. Keep it somewhere safe before changing browsers or devices.']]]]
+function glossary(){
+ popup('Glossary','<input type=search aria-label="Search glossary" placeholder="Search for a term" oninput="filterTerms(this.value)"><div class=terms>'+glossaryGroups.map(([title,terms])=>'<section><h3>'+title+'</h3><dl>'+terms.map(([word,meaning])=>'<div><dt>'+word+'</dt><dd>'+meaning+'</dd></div>').join('')+'</dl></section>').join('')+'<p id=none hidden>No matching terms.</p></div>')
+}
+function filterTerms(q){let found=false;for(const group of dlg.querySelectorAll('.terms section')){let any=false;for(const entry of group.querySelectorAll('dl div')){entry.hidden=!entry.textContent.toLowerCase().includes(q.trim().toLowerCase());if(!entry.hidden)any=true}group.hidden=!any;if(any)found=true}$('#none').hidden=found}
+function itemMenu(){
+ popup('Choose an entry','<div class=menu>'+(b.mode?'':'<button type=button onclick="editItem(-1,{kind:1})">Room</button>')+'<button type=button onclick="editItem()">'+['Item','Menu item','Travel cost','Expense'][b.mode]+'</button><button type=button onclick="editItem(-1,{kind:2,discount:true})">Discount</button><button type=button onclick="editItem(-1,{kind:2})">Extra charge</button></div>')
+}
+function moreOptions(){popup('Options','<div class=menu><button type=button onclick="exportCsv();dlg.close()">Download CSV</button><button type=button onclick="backup();dlg.close()">Back up all bills</button></div>')}
+const desktopTips=matchMedia('(min-width: 741px)'),quietTips=matchMedia('(prefers-reduced-motion: reduce)')
+let tipTimer,tipPaused=false
+function tipPanel(){
+ const tips=step?[
+ 'Replace each split name with the name of the person or group paying.',
+ 'Choose By item to assign a whole item to one party or share it between several parties.',
+ 'Choose Percentage if you know each party’s share. The percentages must add up to 100%.',
+ 'Choose Proportional to divide a payment according to how much each party owes.'
+ ]:[
+ b.detail?['Enter arrival and departure dates to calculate the number of nights automatically.','Enter each dish separately if different people are paying for it.','List tickets and transfers separately so you can choose who pays for each one.','Give each expense a short name so it’s easy to recognise when you split the bill.'][b.mode]:'Choose Quick to divide a total without entering individual items.',
+ 'Enter the full bill total, even if someone has already paid part of it.',
+ 'Tick Paid to fill in the outstanding amount. For a partial payment, change the amount received.',
+ 'Add a reference so you can find this bill in History later.',
+ 'Open Info beside Settings to look up any unfamiliar term.'
+ ]
+ return '<section class="tips" aria-label="Tips"><div class="tipHead"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Tip<button type="button" onclick="tipPaused=!tipPaused;startTips()" id="tipToggle"></button></div><div class="tipBody" aria-live="off">'+tips.map((t,i)=>'<p aria-hidden="'+!!i+'">'+t+'</p>').join('')+'</div></section>'
+}
+function startTips(){
+ clearInterval(tipTimer)
+ const button=$('#tipToggle')
+ if(!button||!desktopTips.matches)return
+ const still=quietTips.matches
+ button.hidden=still
+ const label=tipPaused?'Resume tips':'Pause tips'
+ button.title=label;button.setAttribute('aria-label',label)
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="'+(tipPaused?'M7 4 20 12 7 20Z':'M6 5h4v14H6zM14 5h4v14h-4z')+'"/></svg>'
+ if(still||tipPaused||document.hidden)return
+ const lines=[...document.querySelectorAll('.tipBody p')]
+ let i=lines.findIndex(p=>p.getAttribute('aria-hidden')==='false')
+ tipTimer=setInterval(()=>{
+ if(dlg.open)return
+ lines[i].setAttribute('aria-hidden','true')
+ i=(i+1)%lines.length
+ lines[i].setAttribute('aria-hidden','false')
+ },7000)
+}
+for(const mq of [desktopTips,quietTips])mq.addEventListener('change',startTips)
+document.addEventListener('visibilitychange',startTips)
+function hint(label,key,type,extra){
+ if(type==='date'||extra.includes('placeholder='))return ''
+ const tips={table:'Enter table number',route:'Enter destination',note:'Describe expense',amount:'Enter amount',name:label.startsWith('Reason')?'Explain why you’re making this change':label.startsWith('Room')?'Enter room type or number':label==='Business name'?'Enter your business name':'Enter item name',rate:'Enter price',guests:'Enter count',qty:'Enter quantity',phone:'Enter phone number',email:'Enter email address',tin:'Enter tax number',prefix:'Enter prefix',next:'Enter number',fx:'Enter rate',sc:'Enter rate',gst:'Enter rate'}
+ const value=tips[key]||(/^p\d+$/.test(key)?'Enter a name':type==='number'?'Enter value':'')
+ return value?'placeholder="'+esc(value)+'" ':''
+}
+let previousStep=null
+const slideTime={duration:300,easing:'cubic-bezier(.4,0,.2,1)'}
+function slideStep(){
+ const from=previousStep
+ previousStep=step
+ if(from===null||from===step||quietTips.matches||!main.animate)return
+ const target=$('#setup')||main
+ target.animate([{opacity:0,transform:'translateX('+(step>from?18:-18)+'px)'},{opacity:1,transform:'translateX(0)'}],slideTime)
+}
+function slideSplit(i,removed){
+ if(quietTips.matches||!main.animate)return
+ const rows=document.querySelectorAll('#setup .person')
+ let row=rows[i]
+ if(removed){
+  row=removed
+  row.inert=true
+  row.classList.add('exiting')
+  row.setAttribute('aria-hidden','true')
+  row.querySelectorAll('input,button').forEach(el=>{el.disabled=true;el.removeAttribute('name');el.removeAttribute('aria-label')})
+  if(rows[i])rows[i].before(row)
+  else rows[rows.length-1].after(row)
+ }
+ const height=row.offsetHeight
+ row.style.overflow='hidden'
+ const frames=[{height:'0px',opacity:0,transform:'translateY(-10px)'},{height:height+'px',opacity:1,transform:'translateY(0)'}]
+ const motion=row.animate(removed?frames.reverse():frames,slideTime)
+ motion.onfinish=()=>{if(removed)row.remove();else row.style.overflow=''}
+}
+function render(){
+ $('#nav').innerHTML='<button class=plain id=undo onclick="undo()" aria-label="Undo" title="Undo last change">'+icon('undo')+'<span>Undo</span></button>'+(step==2||b.ready?'<button onclick="openBill(fresh())" class="tool add" title="New bill" aria-label="New bill">'+icon('add')+'</button>':'')+'<button class=plain onclick="historyBox()" aria-label="History">'+icon('history')+'<span>History</span></button><button class=plain onclick="settings()" aria-label="Settings">'+icon('settings')+'<span>Settings</span></button><button class=plain onclick="glossary()" title="Glossary" aria-label="Glossary">'+icon('info')+'<span>Info</span></button>'
+ main.innerHTML=(step==2?workspace():'<div class="card wizard"><aside class=side>'+['Bill details','Split options','Review & split'].map((s,i)=>'<div class="step '+(step>=i?'active':'')+'"><i>'+(step>i?'✓':i+1)+'</i>'+s+'</div>').join('')+tipPanel()+$('#art').innerHTML+'</aside><form class=form id=setup onsubmit="next(event)" oninput="capture()">'+(step?splitForm():original())+'</form></div>')+'<div class=center><small id=status>'+(err?'Storage unavailable. Export before closing.':'Saved on this browser only · Works offline')+'</small></div>'
+ undoBtn();startTips();slideStep()}
+function contextLine(){const m=b.mode;return [modes[m],m==1&&b.table?'Table '+b.table:m==2?b.route:m==3?b.note:'',m?niceDate(b['date'+m]):nights()?niceDate(b.start)+' to '+niceDate(b.end)+' · '+nightText():''].filter(Boolean).join(' · ')}
+function chooseMode(i){if(i===b.mode)return;if(i&&b.items.some(x=>x.kind==1)){alert('This bill contains rooms. Keep Accommodation or remove the rooms before changing modes.');render();return}b.mode=i;save();render()}
+function modeFields(){const m=b.mode;return m?'<div class="row dates">'+field(['','Table number','Route or destination','Expense note'][m],['','table','route','note'][m],b[['','table','route','note'][m]],'text','maxlength=90')+field(['','Dining date','Travel date','Expense date'][m],'date'+m,b['date'+m],'date')+'</div>':''}
+const firstPay=()=>b.pay.find(p=>p.first)
+function dueText(){const p=firstPay(),t=cents(b.total),others=b.pay.filter(x=>!x.first);if(!p&&!others.length)return '';const paid=sum(b.pay.map(x=>convert(cents(x.amount),x.cur,b.cur))),d=t-paid;return (others.length?'Includes '+others.length+' other payment'+(others.length>1?'s':'')+' · ':'')+(d==0?'Paid in full':money(Math.abs(d),b.cur)+(d>0?' outstanding':' overpaid'))}
+function original(){const p=firstPay();return `<h1>${b.ready?'Bill details':'New bill'}</h1><p>Enter the bill details, then choose how to split it.</p>
+<label>Type<select id="billMode" onchange="chooseMode(+this.value)">${opts(modes,b.mode)}</select></label>
+<div class="row choices">${['Quick','Detailed'].map((x,i)=>'<button type=button class="choice '+(b.detail==i?'selected':'')+'" onclick="mode('+i+')">'+icon(i?'detail':'quick')+x+'<small>'+(i?['Rooms & extras','Food & drinks','Tickets & transfers','Custom expenses'][b.mode]:'Total only')+'</small></button>').join('')}</div>
+${field(['Guest or group name','Party name','Traveller or group','Bill name'][b.mode],'title',b.title,'text','maxlength=200 placeholder="'+['Enter guest or group name','Enter party name','Enter traveller or group name','Enter a name for this bill'][b.mode]+'"')}${field('Reference (optional)','ref',b.ref,'text','maxlength=200 placeholder="Enter booking or invoice number"')}
+${b.mode?modeFields():b.detail?'<div class="row dates">'+field('Arrival','start',b.start,'date')+field('Departure','end',b.end,'date')+'</div><small id=nights>'+nightText()+' · Optional for general items</small>':''}
+${area('Notes','notes',b.notes,'maxlength=3000 placeholder="Add a note for all parties"')}
+<label class=totalLine>Total<div class=money><input type=number min=0.01 max=999999999 step=0.01 required placeholder="Enter total" name=total value="${esc(b.total)}"><select aria-label="Bill currency" name=cur>${opts(curr,curr.indexOf(b.cur))}</select></div></label>
+<label class="tick paidTick"><input type=checkbox id=paidCheck aria-controls="paidMore" aria-expanded="${!!p}" ${p?'checked':''} oninput="togglePaid(this)">Paid</label>
+<fieldset id=paidMore ${p?'':'hidden disabled'}><label>Amount paid<div class="money small"><input type=number min=0.01 max=999999999 step=0.01 required placeholder="Enter amount paid" name=paidAmt value="${esc(p?.amount??'')}"><select aria-label="Payment currency" name=paidCur>${opts(curr,curr.indexOf(p?.cur||b.cur))}</select></div></label>
+<small>For a partial payment, enter the amount received.</small><div class="row dates">${field('Payment date','paidDate',p?.date||today(),'date','required')}${select('Payment method','paidVia',vias,Math.max(0,vias.indexOf(p?.via)))}</div>${field('Payment reference','paidRef',p?.ref||'','text','maxlength=100 placeholder="Enter transfer or receipt number"')}</fieldset>
+<small id=due>${dueText()}</small>
+<button class="primary wide foot">Continue ${icon('arrow')}</button>`}
+function mode(i){if(!i&&b.items.length)return alert('Remove detailed items first.');b.detail=!!i;b.method=i;save();render()}
+function changeCurrency(to){if(to==b.cur)return;const f=v=>convert(cents(v),b.cur,to)/100;if(b.weights[3])b.weights[3]=b.weights[3].map(f);for(const x of b.items)if(x.split?.[EXACT])x.split[EXACT]=x.split[EXACT].map(f);b.cur=to;view=to}
+function reveal(panel,open){
+ if(!panel||panel._open===open||(!panel._slide&&panel.hidden===!open))return
+ const start=panel.getBoundingClientRect().height,opacity=panel.hidden?0:+getComputedStyle(panel).opacity
+ panel._slide?.cancel()
+ panel._open=open
+ panel.inert=!open
+ panel.hidden=false
+ const finish=()=>{panel.hidden=!open;panel.style.overflow='';panel._slide=null}
+ if(quietTips.matches||!panel.animate){finish();return}
+ panel.style.overflow='hidden'
+ const end=open?panel.getBoundingClientRect().height:0
+ panel._slide=panel.animate([{height:start+'px',opacity},{height:end+'px',opacity:open?1:0}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})
+ panel._slide.onfinish=e=>{if(panel._slide===e.target){finish();e.target.cancel()}}
+}
+function togglePaid(box){
+ const group=$('#paidMore'),f=$('#setup').elements
+ if(!box.checked&&firstPay()&&!confirm('Remove this payment from the bill? Other payments will stay unchanged.'))box.checked=true
+ group.disabled=!box.checked
+ box.setAttribute('aria-expanded',String(box.checked))
+ reveal(group,box.checked)
+ if(box.checked&&!firstPay()){
+  const due=cents(b.total)-sum(b.pay.map(p=>convert(cents(p.amount),p.cur,b.cur)))
+  f.paidCur.value=curr.indexOf(b.cur)
+  f.paidAmt.value=due>0?(due/100).toFixed(2):''
+ }
+ if(!box.checked){f.paidAmt.value='';f.paidRef.value='';f.paidVia.value='0';f.paidDate.value=today()}
+}
+function capture(){
+ const o=Object.fromEntries(new FormData($('#setup')))
+ if(!step){
+  changeCurrency(curr[o.cur])
+  for(const k of ['total','title','ref','notes','start','end','table','route','note','date1','date2','date3'])if(k in o)b[k]=o[k]
+  let p=firstPay()
+  if(+o.paidAmt>0){if(!p){p={first:true,to:-1,parts:b.people.map(()=>0)};b.pay.unshift(p)}Object.assign(p,{amount:o.paidAmt,cur:curr[o.paidCur],date:o.paidDate,via:vias[o.paidVia],ref:o.paidRef})}
+  else if(p)b.pay=b.pay.filter(x=>x!==p)
+  $('#due').textContent=dueText();if($('#nights'))$('#nights').textContent=nightText()
+ }else{
+  b.people=b.people.map((_,i)=>o['p'+i]);b.guests=b.guests.map((_,i)=>num(o['g'+i]));b.method=+o.method
+  const p=firstPay();if(p&&'payTo'in o){p.to=payCode(+o.payTo);if('pm0'in o)p.parts=b.people.map((_,i)=>num(o['pm'+i],0));document.querySelectorAll('[name=payTo] option').forEach((t,i)=>{if(i>2)t.textContent=b.people[i-3]});reveal($('#manual'),p.to==-3)}
+ }
+ save(true)}
+const manualFields=(p,c)=>'<small>Enter how much of this payment goes to each split, in '+c+'.</small>'+b.people.map((n,i)=>field(esc(n),'pm'+i,p.parts?.[i]||0,'number','min=0 max=999999999')).join('')
+function splitForm(){const p=firstPay();return '<h1>Split options</h1><p>'+money(cents(b.total),b.cur)+' · '+esc(b.title||'New bill')+'</p>'+select('Method','method',methods,b.method)+'<div class="bar foot"><b>'+b.people.length+' splits</b><button type=button onclick="addPerson()" class="tool add" title="Add split" aria-label="Add split">'+icon('add')+'</button></div>'
+ +b.people.map((n,i)=>'<div class="person">'+field('Split '+(i+1),'p'+i,n,'text','required maxlength=70')+field('Guests','g'+i,b.guests[i],'number','step=1 min=0 max=10000 placeholder="'+autoGuests(i)+'"').replace('step="0.01" ','')+(i<2?'':'<button type=button class="plain tool trash" aria-label="Delete split '+(i+1)+'" title="Delete split" onclick="removePerson('+i+')">'+icon('trash')+'</button>')+'</div>').join('')
+ +'<small>Leave Guests blank to use the room counts.</small>'
+ +(p?select('Share the '+money(cents(p.amount),p.cur)+' already paid','payTo',[...payNames,...b.people],payIndex(p.to))+'<div id=manual '+(p.to==-3?'':'hidden')+'>'+manualFields(p,p.cur)+'</div>':'')
+ +'<div class="bar foot"><button type=button onclick="step=0;render()">Back</button><button class=primary>Continue '+icon('arrow')+'</button></div>'}
+function addPerson(){if(locked())return;let n=b.people.length+1,name;do name='Split '+String(n++).padStart(2,'0');while(b.people.includes(name));b.people.push(name);b.guests.push('');b.invs.push(null);save();render();slideSplit(b.people.length-1)}
+function removePerson(i){
+ if(locked()||i<2||i>=b.people.length)return
+ if(b.pay.some(p=>p.to==i||(p.to==-3&&+p.parts?.[i])))return toast('Move the payments to another split first.')
+ const removed=document.querySelectorAll('#setup .person')[i]
+ const assigned=b.items.some(x=>x.to==i)
+ const oldNames=b.people.slice()
+ b.people.splice(i,1);b.guests.splice(i,1);b.invs.splice(i,1);Object.values(b.weights).forEach(a=>a.splice(i,1))
+ for(let j=i;j<b.people.length;j++){
+  const label='Split '+String(j+1).padStart(2,'0')
+  if(oldNames[j+1]==='Split '+String(j+2).padStart(2,'0')&&!b.people.includes(label)&&!b.invs[j])b.people[j]=label
+ }
+ for(const x of b.items){if(x.to==i)x.to=-1;else if(x.to>i)x.to--;Object.values(x.split||{}).forEach(a=>a.splice(i,1))}
+ for(const p of b.pay){if(p.to>i)p.to--;p.parts?.splice(i,1)}
+ save();render();slideSplit(i,removed);toast(assigned?'Split deleted. Reassign its items.':'Split deleted. Use Undo to restore it.')}
+function next(e){
+ e.preventDefault();capture()
+ if(!step){
+  if(b.items.some(x=>x.kind==1)&&!nights())return alert('Rooms require arrival and departure dates.')
+  if(!b.mode&&b.detail&&(b.start||b.end)&&!nights())return alert('Choose a departure after arrival.')
+ }else{
+  if(b.people.some(x=>!x.trim()))return alert('Name each split.')
+  b.people=b.people.map(x=>x.trim());if(new Set(b.people).size<b.people.length)return alert('Use a different name for each split.')
+  const p=firstPay();if(p?.to==-3&&sum(p.parts.map(cents))!=cents(p.amount))return alert('The manual payment amounts must add up to '+money(cents(p.amount),p.cur)+'.')
+  if(b.method==1)b.detail=true;b.ready=true}
+ step++;save();render();scrollTo(0,0)}
+
+/* ---------- workspace ---------- */
+function setView(v){both=v=='BOTH';view=both?b.cur:v;render()}
+function totals(c){return `<div class="grid tiles">${[['Total',c.target],['Assigned',sum(c.alloc)],['Paid',c.payments],[c.target-c.payments<0?'Overpaid':'Outstanding',Math.abs(c.target-c.payments)]].map(([k,v])=>'<div><small>'+k+'</small><div class=big>'+dualHtml(v)+'</div></div>').join('')}</div><div class="${c.issues.length?'warn':'good'}">${c.issues.map(esc).join(' · ')||'All amounts match'}</div>`}
+function recon(c){return `<table><thead><tr><th>Split<th>Total<th>Paid<th>Balance</thead><tbody>${b.people.map((n,i)=>`<tr><td>${esc(n)}<td>${show(c.alloc[i])}<td>${show(c.paid[i])}<td>${show(c.alloc[i]-c.paid[i])}`).join('')}</tbody><tfoot><tr><td>Total<td>${show(sum(c.alloc))}<td>${show(sum(c.paid))}<td>${show(sum(c.alloc)-sum(c.paid))}</tfoot></table>`}
+function amount(c,i){return '<div class=big>'+money(c.amounts[i])+(both?'<small class=alt>'+money(c.alt[i],other())+'</small>':'')+'</div><small>Paid '+show(c.paid[i])+' · '+balance(c.alloc[i]-c.paid[i])+'</small>'}
+function stickyBar(c){return `<div><small>${c.issues.length?esc(c.issues[0]):'All amounts match'}</small><b>${show(c.target)}</b> <small>${balance(c.target-c.payments)}</small></div><button class=primary onclick="review()" ${c.issues.length?'disabled':''}>${locked()?'Invoices':'Review'}</button>`}
+function setWeight(el,i){
+ if(!el.validity.valid||(!el.value&&b.method!=4)){$('#review').disabled=true;$('#checks').innerHTML='<div class=warn>Enter a valid value.</div>';return}
+ if(b.method==4)b.guests[i]=num(el.value);else{const a=b.weights[b.method]=nums(b.weights[b.method],b.people.length);a[i]=+el.value}
+ const c=calculate();$('#checks').innerHTML=totals(c);$('#recon').innerHTML=recon(c);$('#sticky').innerHTML=stickyBar(c);b.people.forEach((_,j)=>$('#amount'+j).innerHTML=amount(c,j));$('#review').disabled=!!c.issues.length;save(true)}
+const splitOptions=(to,blank)=>`<option value="-1">${blank}</option><optgroup label="One split">${opts(b.people,to)}</optgroup><optgroup label="Shared">${[EQUAL,HEADS,PERCENT,EXACT,SHARES].map(k=>`<option value="${k}" ${to==k?'selected':''}>${shareNames[k]}</option>`).join('')}</optgroup>`
+function assign(idx,v){
+ if(locked())return;v=+v
+ if(v==PERCENT||v==SHARES||v==EXACT)return splitItem(idx,v)
+ idx.forEach(i=>b.items[i].to=v);picked.clear();save();render()}
+function splitItem(idx,how){
+ if(how==EXACT&&idx.length>1){alert('Amounts are set one item at a time.');return render()}
+ const x=b.items[idx[0]],total=line(x).total,n=b.people.length,first=how==PERCENT?divide(10000,b.people.map(()=>1)).map(v=>v/100):how==EXACT?divide(total,b.people.map(()=>1)).map(v=>v/100):b.people.map(()=>1),now=x.split?.[how]?nums(x.split[how],n):first
+ const signed=how==EXACT&&total<0;if(signed)now.forEach((v,j)=>now[j]=Math.abs(v))
+ popup(shareNames[how],'<p>'+(idx.length>1?idx.length+' items':esc(tag(x))+' · '+money(total,b.cur))+'</p>'+b.people.map((p,j)=>field(esc(p)+(how==PERCENT?' (%)':how==EXACT?' ('+b.cur+')':' (shares)'),'a'+j,now[j],'number','required '+'min=0 '+'max=999999999')).join('')+'<div id=left class="foot"></div>',o=>{
+  const a=Object.values(o).map(v=>signed?-Number(v):Number(v)),t=sum(a.map(cents))
+  if(how==PERCENT&&t!=10000){alert('Percentages must add up to 100.');return false}
+  if(how==EXACT&&t!=total){alert('The amounts must add up to '+money(total,b.cur)+'.');return false}
+  if(how==SHARES&&!t){alert('Enter at least one positive share.');return false}
+  idx.forEach(i=>{const y=b.items[i];y.split={...y.split,[how]:[...a]};y.to=how});picked.clear()})
+ const f=dlg.querySelector('form'),left=()=>{if(how==SHARES){$('#left').innerHTML='<small>Use 0 to exclude a split.</small>';return}const d=(how==PERCENT?10000:Math.abs(total))-sum([...new FormData(f).values()].map(cents));$('#left').className='foot '+(d?'warn':'good');$('#left').textContent=d?(how==PERCENT?Math.abs(d)/100+'%':money(Math.abs(d),b.cur))+(d>0?' left to share':' too much'):'✓ Adds up'}
+ f.oninput=left;left()}
+function pick(i,on){on?picked.add(i):picked.delete(i);render()}
+function pickAll(on){picked=new Set(on?b.items.keys():[]);render()}
+function drag(e,i){e.dataTransfer.setData('text/plain','item'+i)}
+function drop(e,i){e.preventDefault();e.currentTarget.classList.remove('drop');const m=/^item(\d+)$/.exec(e.dataTransfer.getData('text/plain'));if(m&&b.items[m[1]]&&b.method==1)assign(picked.has(+m[1])?[...picked]:[+m[1]],i)}
+function itemRow(x,i,c){const r=c.rows[i],h=b.method==1,edit=!locked(),own=x.sc!==''&&x.sc!=null||x.gst!==''&&x.gst!=null
+ return `<div class="line item" ${h&&edit?`draggable=true ondragstart="drag(event,${i})"`:''}><div class=bar><div class=what>${h&&edit?`<input type=checkbox aria-label="Select ${esc(tag(x))}" ${picked.has(i)?'checked':''} onchange="pick(${i},this.checked)">`:''}<div><b>${esc(tag(x))}</b> · ${show(r.total)}<br><small>${r.q} × ${money(cents(x.rate),x.cur)}${x.kind==1?' · '+esc(x.guests)+(+x.local?' foreign':' local')+(x.guests==1?' guest':' guests'):''}</small></div></div>
+<div>${h?`<select aria-label="How to split ${esc(tag(x))}" ${edit?'':'disabled'} onchange="assign([${i}],this.value)">${splitOptions(x.to,'Unassigned')}</select>${edit&&[PERCENT,EXACT,SHARES].includes(x.to)?` <button onclick="splitItem([${i}],${x.to})" class="tool edit" title="Edit shares" aria-label="Edit shares">${icon('edit')}</button>`:''}`:''}${edit?` <button onclick="editItem(${i})" class="tool edit" title="Edit item" aria-label="Edit item">${icon('edit')}</button> <button onclick="duplicate(${i})" class="tool duplicate" title="Duplicate" aria-label="Duplicate">${icon('duplicate')}</button>`:''}</div></div>
+${h&&x.to<-1?'<small class=split>'+b.people.map((n,j)=>c.parts[i][j]?esc(n)+' '+show(c.parts[i][j]):'').filter(Boolean).join(' · ')+'</small>':''}${taxed(x)?'<small class=split>'+breakdown(r)+(own?' · Service '+rate(x,'sc')+'%, T-GST '+rate(x,'gst')+'%':'')+'</small>':''}</div>`}
+function duplicate(i){const x=structuredClone(b.items[i]);x.to=-1;x.split={};editItem(-1,x)}
+function workspace(){const c=calculate(),L=locked(),h=b.method==1;return `<div class="bar foot"><div><h1>${esc(b.title||'Review & split')} ${L?'<span class=chip>'+icon('lock')+'Final</span>':''}</h1><small>${esc([contextLine(),b.ref].filter(Boolean).join(' · '))}</small></div><div>${L?'<button onclick="unlock()">Unlock</button>':'<button onclick="step=0;render()" class="tool edit" title="Edit bill" aria-label="Edit bill">'+icon('edit')+'</button>'} <select style="width:auto" aria-label="Show amounts in" onchange="setView(this.value)">${[['USD','USD'],['MVR','MVR'],['BOTH','USD + MVR']].map(([v,t])=>`<option value=${v} ${(both?'BOTH':view)==v?'selected':''}>${t}</option>`).join('')}</select> <button onclick="moreOptions()" class="tool more" title="More options" aria-label="More options">${icon('more')}</button></div></div>
+<section class="card foot"><div id=checks>${totals(c)}</div>${b.notes?'<p class=note>'+esc(b.notes)+'</p>':''}</section>
+<section class="card foot"><div class=bar><h2>Payments</h2><button onclick="payment()">Payment</button></div>
+${b.pay.map((p,i)=>`<div class="bar line"><div><b>${money(cents(p.amount),p.cur)}</b><br><small>${esc([niceDate(p.date),p.via,p.ref&&'Ref '+p.ref].filter(Boolean).join(' · '))}</small></div><div><select aria-label="Share payment ${i+1}" onchange="setPay(${i},+this.value)">${opts([...payNames,...b.people],payIndex(p.to))}</select> <button onclick="payment(${i})" class="tool edit" title="Edit payment" aria-label="Edit payment">${icon('edit')}</button></div></div>`).join('')||'<p>No payments recorded yet.</p>'}
+<div id=recon class=scroll>${recon(c)}</div></section>
+${b.detail?`<section class="card foot"><div class=bar><h2>Items · ${show(c.itemTotal)}</h2>${L?'':`<button onclick="itemMenu()" class="tool add" title="Add item" aria-label="Add item">${icon('add')}</button>`}</div><p>${h?'Choose how to split each line, or drag it to a split.':'Choose By item to divide each item separately.'}</p>
+${h&&!L&&b.items.length>1?`<div class="bar bulk"><label class=tick><input type=checkbox ${picked.size==b.items.length?'checked':''} onchange="pickAll(this.checked)"> ${picked.size?picked.size+' selected':'Select all'}</label><select aria-label="Split selected items" ${picked.size?'':'disabled'} onchange="if(this.value!='-1')assign([...picked],this.value)">${splitOptions(-1,'Split selected…')}</select></div>`:''}
+${b.items.map((x,i)=>itemRow(x,i,c)).join('')}</section>`:''}
+<div class="bar foot"><h2>Splits</h2><div><select style="width:auto" aria-label="Method" ${L?'disabled':''} onchange="setMethod(+this.value)">${opts(methods,b.method)}</select>${L?'':' <button onclick="step=1;render()" class="tool edit" title="Edit splits" aria-label="Edit splits">'+icon('edit')+'</button>'}</div></div>
+<div class=grid>${b.people.map((n,i)=>`<section class=card ondragover="event.preventDefault();this.classList.add('drop')" ondragleave="this.classList.remove('drop')" ondrop="drop(event,${i})"><div class=bar><h3>${esc(n)}</h3>${b.invs[i]?'<small>'+esc(b.invs[i].no)+'</small>':`<span class=num>${i+1}</span>`}</div>${b.method>=2?field(['','','Percentage (%)','Amount ('+b.cur+')','Guests'][b.method],'w'+i,b.method==4?b.guests[i]:nums(b.weights[b.method],b.people.length)[i],'number',(L?'disabled ':'')+(b.method==4?'placeholder="'+autoGuests(i)+'" ':'required ')+'min=0 max='+(b.method==2?100:999999999)+' oninput="setWeight(this,'+i+')"').replace(b.method==4?'step="0.01"':'\0','step="1"'):''}
+${c.parts.map((a,j)=>a[i]?'<div class="bar line"><small>'+esc(tag(b.items[j]))+(shareNote(b.items[j],i)?' ('+shareNote(b.items[j],i)+')':'')+'</small>'+money(c.displayed[j][i])+'</div>':'').join('')}<div class=line id=amount${i}>${amount(c,i)}</div><div class=row><button onclick="payment(-1,${i})">Payment</button><button onclick="review(${i})" ${c.issues.length?'disabled':''}>${L?'Invoice':'Preview'}</button></div></section>`).join('')}</div>
+<button id=review class="primary wide" onclick="review()" ${c.issues.length?'disabled':''}>${L?'Invoices':'Review'} ${icon('arrow')}</button><p class=center>1 USD = ${b.fx} MVR · Entries keep their original currency.</p><div id=sticky class=sticky>${stickyBar(c)}</div>`}
+function setMethod(m){if(locked())return;b.method=m;if(m==1)b.detail=true;save();render()}
+function removeLine(k,i){if(confirm('Delete this entry?')){b[k].splice(i,1);picked.clear();save();dlg.close();render()}}
+const removeBtn=(k,i)=>i<0?'':'<button type=button onclick="removeLine(\''+k+'\','+i+')" class="tool trash" title="Delete entry" aria-label="Delete entry">'+icon('trash')+'</button>'
+function editItem(i=-1,x=b.items[i]||{kind:0}){
+ if(locked())return;const room=x.kind==1,adj=x.kind==2,discount=adj&&(x.discount||x.rate<0),cats=categories[b.mode]
+ const rates='<details '+(num(x.sc)!==''||num(x.gst)!==''?'open':'')+'><summary>Tax rates</summary><div class=row>'+field('Service (%)','sc',x.sc??'','number','min=0 max=100 placeholder="'+b.sc+'"')+field('T-GST (%)','gst',x.gst??'','number','min=0 max=100 placeholder="'+b.gst+'"')+'</div><small>Leave blank to use the bill’s rates.</small></details>'
+ popup(room?'Room':adj?(discount?'Discount':'Extra charge'):['Item or extra','Menu item','Travel cost','Expense'][b.mode],(!room&&!adj&&cats.length?select('Category','category',cats,Math.max(0,cats.indexOf(x.category))):'')+field(adj?'Reason (required)':room?'Room type or number':'Item name','name',x.name,'text','required maxlength=100')+'<div class=row>'+field(room?'Nightly rate':adj?'Amount':'Unit price','rate',adj&&x.rate!=null?Math.abs(x.rate):x.rate,'number','required max=999999999 min='+(adj?0.01:0))+currency(x.cur||b.cur)+'</div>'
+ +(room?'<div class=row>'+field('Guests','guests',x.guests??1,'number','required min=1 max=10000')+select('Guest type','local',['Local','Foreign'],x.local??0)+'</div><p>The rate includes service and T-GST. Green Tax is added for foreign guests.</p>'+rates:adj?'<p>'+(discount?'Subtracts':'Adds')+' this amount '+(discount?'from':'to')+' the total for these items.</p>':field('Quantity','qty',x.qty??1,'number','required min=1 max=100000')+select('Tax treatment','tax',['No breakdown','Includes service and T-GST'],x.tax||0,'onchange="reveal($(\'#rates\'),this.value==1)"')+'<div id=rates '+(x.tax==1?'':'hidden')+'>'+rates+'</div>')+removeBtn('items',i),o=>{
+  if(!o.name.trim()||!Number.isInteger(+(o.guests||o.qty||1))){alert('Enter a name or reason and use whole counts.');return false}
+  if(o.category!==undefined)o.category=cats[+o.category]
+  b.items[i<0?b.items.length:i]={kind:x.kind,name:o.name.trim(),rate:discount?-Number(o.rate):+o.rate,cur:curr[o.cur],qty:+(o.qty||1),guests:+(o.guests||1),local:+(o.local||0),category:o.category??x.category??'',tax:+(o.tax||0),sc:num(o.sc),gst:num(o.gst),to:x.to??-1,split:x.split||{}}})}
+function setPay(i,k){const to=payCode(k);if(to==-3)return payment(i,-3);b.pay[i].to=to;save();render()}
+function payment(i=-1,to){const p=b.pay[i]||{},at=to??p.to??-1
+ popup('Payment','<div class=row>'+field('Amount','amount',p.amount,'number','required min=0.01 max=999999999')+currency(p.cur||b.cur)+'</div><div class=row>'+field('Payment date','date',p.date||today(),'date','required')+select('Method','via',vias,Math.max(0,vias.indexOf(p.via)))+'</div>'+field('Reference','ref',p.ref||'','text','maxlength=100 placeholder="Enter transfer or receipt number"')+select('Allocation','to',[...payNames,...b.people],payIndex(at),'onchange="reveal($(\'#manual\'),this.value==2)"')+'<div id=manual '+(at==-3?'':'hidden')+'>'+manualFields(p,'the payment’s currency')+'</div>'+removeBtn('pay',i),o=>{
+  const parts=b.people.map((_,j)=>num(o['pm'+j],0)),code=payCode(+o.to)
+  if(code==-3&&sum(parts.map(cents))!=cents(o.amount)){alert('The manual amounts must add up to '+money(cents(o.amount),curr[o.cur])+'.');return false}
+  b.pay[i<0?b.pay.length:i]={amount:+o.amount,cur:curr[o.cur],date:o.date,via:vias[o.via],ref:o.ref.trim(),to:code,parts,first:!!p.first}})}
+
+/* ---------- settings ---------- */
+const rateFields=s=>field('MVR per USD','fx',s.fx,'number','required min=0.01 max=10000')+'<div class=row>'+field('Service (%)','sc',s.sc,'number','min=0 max=100 required')+field('T-GST (%)','gst',s.gst,'number','min=0 max=100 required')+'</div>'+field('Green Tax in USD per foreign guest per night','green',s.green,'number','min=0 max=10000 placeholder="Enter applicable rate"')+select('Decimal places shown','dec',['0','1','2'],s.dec)+'<small>Decimals only change the display. Totals are always worked out to the cent.</small>'
+const readRates=o=>({fx:+o.fx,sc:+o.sc,gst:+o.gst,green:num(o.green),dec:+o.dec})
+const tabs=k=>'<div class="row foot tabs">'+['This bill','Business'].map((t,i)=>'<button type=button class="'+(i==k?'selected':'')+'" onclick="settings('+i+')">'+t+'</button>').join('')+'</div>'
+function settings(k=locked()?1:0){
+ if(!k)return popup('Settings',tabs(0)+(locked()?'<p class=foot>This bill is final. Unlock it to change its rates.</p>':'<p class=foot>These rates apply to this bill only.</p>'+rateFields(b)+'<label class=tick><input type=checkbox name=all> Also use for new bills</label>'),locked()?null:o=>{Object.assign(b,readRates(o));if(o.all){S={...loadSettings(),...readRates(o)};saveSettings()}})
+ S=loadSettings();const z=S.biz
+ popup('Settings',tabs(1)+'<h3 class=foot>Business</h3>'+field('Business name','name',z.name,'text','maxlength=200')+area('Address','address',z.address,'maxlength=500 placeholder="Enter your business address"')+'<div class=row>'+field('Phone','phone',z.phone,'text','maxlength=100')+field('Email','email',z.email,'email','maxlength=200')+'</div>'+field('Tax number (TIN)','tin',z.tin,'text','maxlength=100')+area('Payment instructions','payTo',z.payTo,'maxlength=500 placeholder="Enter the bank, account name and number"')
+ +'<h3 class=foot>Invoice numbers</h3><div class=row>'+field('Prefix','prefix',S.prefix,'text','maxlength=20')+field('Next number','next',S.next,'number','required min=1 max=999999999')+'</div><small>Next invoice: '+esc(invoiceNo(S,S.next))+'</small>'
+ +'<h3 class=foot>Defaults for new bills</h3>'+currency(S.cur)+rateFields(S),o=>{
+  if(!Number.isInteger(+o.next)){alert('Use a whole number for the next invoice.');return false}
+  S=cleanSettings({...readRates(o),cur:curr[o.cur],prefix:o.prefix,next:+o.next,biz:o});saveSettings()
+  if(!b.ready&&!b.total){Object.assign(b,readRates(o));b.cur=view=S.cur}toast('Settings saved');setTimeout(()=>{if(step<2)render()})})}
+
+/* ---------- final bills, invoices and sharing ---------- */
+const invoiceNo=(s,n)=>s.prefix+String(n).padStart(4,'0')
+function finalise(){
+ if(calculate().issues.length||locked())return
+ if(!confirm('Confirm this bill? Each split gets an invoice number and the bill is locked. You can still record payments.'))return
+ S=loadSettings();const used=new Set(loadBills().flatMap(x=>x.invs.map(v=>v?.no)))
+ b.invs=b.people.map((_,i)=>{if(b.invs[i])return b.invs[i];while(used.has(invoiceNo(S,S.next)))S.next++;return {no:invoiceNo(S,S.next++),date:today()}})
+ b.biz={...S.biz};b.status='final';saveSettings();save();undoStack=[];render();review();toast('Bill confirmed')}
+function unlock(){if(!confirm('Unlock this bill? Its invoices keep their numbers and are marked as revised when you confirm again.'))return;b.status='open';b.rev++;save();undoStack=[];render()}
+function invoice(i,c){const z=(locked()&&b.biz)||S.biz,v=b.invs[i],t=taxOf(c,i),bal=c.alloc[i]-c.paid[i],links=b.invs.filter((x,j)=>x&&j!=i).map(x=>x.no)
+ const row=(k,n,cls='')=>`<tr class="${cls}"><td>${k}<td>${n}`
+ return `<article class=inv><div class="bar top"><div><b class=biz>${esc(z.name||'')}</b><small>${esc(z.address)}</small><small>${esc([z.phone,z.email].filter(Boolean).join(' · '))}</small>${z.tin?'<small>TIN '+esc(z.tin)+'</small>':''}</div><div class=right><b class=biz>${v?'Invoice':'Draft bill'}</b><small>${v?esc(v.no)+(b.rev?' · Revision '+b.rev:''):'Not numbered yet'}</small>${v?'<small>'+niceDate(v.date)+'</small>':''}</div></div>
+<div class="line"><small>Bill to</small><b>${esc(b.people[i])}</b><small>${esc([b.title,b.ref&&'Ref '+b.ref].filter(Boolean).join(' · '))}</small><small>${esc(contextLine())}</small></div>
+<table><thead><tr><th>Description<th>Amount</thead><tbody>${b.method==1?c.parts.map((a,j)=>{const x=b.items[j];return a[i]?row(esc(tag(x))+'<small>'+[c.rows[j].q+' × '+money(cents(x.rate),x.cur),x.kind==1&&c.rows[j].g?'plus Green Tax':'',shareNote(x,i)].filter(Boolean).join(' · ')+'</small>',money(c.displayed[j][i])):''}).join(''):row('Share of original bill<small>'+[methods[b.method],b.method==2?nums(b.weights[2],b.people.length)[i]+'%':b.method==4?heads()[i]+' of '+sum(heads())+' guests':''].filter(Boolean).join(' · ')+' · original total '+show(c.target)+'</small>',money(c.amounts[i]))}</tbody>
+<tfoot>${row('Total',money(c.amounts[i])+(both?'<small>'+money(c.alt[i],other())+'</small>':''))}</tfoot></table>
+${t?'<small class=split>Total includes: base '+show(t.base)+' · service '+show(t.service)+' · T-GST '+show(t.tax)+' · Green Tax '+show(t.g)+'</small>':''}
+<table><tbody>${b.pay.map((p,j)=>c.payShares[j][i]?row('Paid'+(niceDate(p.date)?' '+niceDate(p.date):'')+'<small>'+esc([p.via,p.ref&&'Ref '+p.ref].filter(Boolean).join(' · '))+'</small>','−'+show(c.payShares[j][i])):'').join('')}</tbody><tfoot>${row(bal<0?'Overpaid':'Balance due',show(Math.abs(bal))+(both?'<small>'+money(convert(Math.abs(bal),b.cur,other()),other())+'</small>':''))}</tfoot></table>
+${both||view!=b.cur?'<small>1 USD = '+b.fx+' MVR</small>':''}${z.payTo&&bal>0?'<div class=line><small>How to pay</small><span class=note>'+esc(z.payTo)+'</span></div>':''}${b.notes?'<div class=line><small>Notes</small><span class=note>'+esc(b.notes)+'</span></div>':''}${links.length?'<small class=split>Split from the same bill: '+esc(links.join(', '))+'</small>':''}</article>`}
+function summary(i=-1){const c=calculate(),all=i<0,L=[b.title||'Split bill',contextLine(),b.ref&&'Ref '+b.ref]
+ b.people.forEach((n,j)=>{if(!all&&i!=j)return;L.push('\n'+n+(b.invs[j]?' ('+b.invs[j].no+')':'')+': '+amountText(c,j));c.parts.forEach((a,k)=>{if(a[j])L.push('- '+tag(b.items[k])+': '+money(c.displayed[k][j]))});L.push('Paid '+dual(c.paid[j])+' · '+(c.alloc[j]==c.paid[j]?'Paid in full':dual(Math.abs(c.alloc[j]-c.paid[j]))+(c.alloc[j]>c.paid[j]?' outstanding':' overpaid')))})
+ if(all)L.push('\nTotal '+dual(c.target),'Paid '+dual(c.payments),balance(c.target-c.payments))
+ if(both||view!=b.cur)L.push('1 USD = '+b.fx+' MVR');if(b.notes)L.push('\n'+b.notes);const z=(locked()&&b.biz)||S.biz;if(z.payTo&&(all?c.target>c.payments:c.alloc[i]>c.paid[i]))L.push('\nHow to pay: '+z.payTo);return L.filter(Boolean).join('\n')}
+const which=i=>i<0?b.people.map((_,j)=>j):[i]
+function review(i=-1){const c=calculate();if(c.issues.length)return
+ popup(locked()?'Invoices':'Review','<div class="row foot"><select aria-label="Split" onchange="review(this.value-1)">'+opts(['All splits',...b.people],i+1)+'</select><select aria-label="Currency" onchange="setView(this.value);review('+i+')">'+[['USD','USD'],['MVR','MVR'],['BOTH','USD + MVR']].map(([v,t])=>'<option value='+v+' '+((both?'BOTH':view)==v?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'+which(i).map(j=>invoice(j,c)).join('')
+ +'<div class="row foot"><button type=button onclick="printBill('+i+')">Print</button><button type=button onclick="copyBill('+i+',this)">Copy</button><button type=button onclick="whatsapp('+i+')">WhatsApp</button></div>'+(locked()?'':'<button type=button class="primary wide foot" onclick="finalise()">Confirm</button>'))}
+function printBill(i){const c=calculate(),t=document.title;$('#print').innerHTML=which(i).map(j=>invoice(j,c)).join('');document.title=(i>=0&&b.invs[i]?b.invs[i].no+' ':'')+(i>=0?b.people[i]:b.title||'Split bills');dlg.close();window.print();document.title=t}
+async function copyBill(i,btn){const s=summary(i);try{await navigator.clipboard.writeText(s);btn.textContent='Copied ✓'}catch{const a=document.createElement('textarea');a.value=s;dlg.append(a);a.select();if(document.execCommand('copy')){a.remove();btn.textContent='Copied ✓'}else btn.textContent='Select and copy below'}}
+function whatsapp(i){window.open('https://wa.me/?text='+encodeURIComponent(summary(i)),'_blank','noopener')}
+
+/* ---------- history, CSV and backup ---------- */
+const statusOf=x=>x.status=='final'?'Final':x.ready?'Open':'Draft'
+function historyBox(){db=err?db:loadBills()
+ popup('History','<div class="row foot"><input type=search placeholder="Search bills" oninput="filterHistory()"><select aria-label="Status" onchange="filterHistory()"><option value="">All bills</option><option>Draft</option><option>Open</option><option>Final</option></select></div>'
+ +(db.map(x=>'<article class=line data-s="'+statusOf(x)+'"><b>'+esc(x.title||'Untitled bill')+'</b> <span class="chip s'+statusOf(x)+'">'+statusOf(x)+'</span><p>'+esc([modes[x.mode],x.ref,x.cur+' '+(+x.total).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})].filter(Boolean).join(' · '))+'</p>'+(x.status=='final'?'<div class=links>'+x.invs.map((v,i)=>'<button type=button onclick="openInvoice('+x.id+','+i+')">'+esc(v.no)+' · '+esc(x.people[i])+'</button>').join(' ')+'</div>':'')+'<button type=button onclick="openBill(byId('+x.id+'))">Open</button> <button type=button onclick="copySaved('+x.id+')" class="tool duplicate" title="Duplicate" aria-label="Duplicate">'+icon('duplicate')+'</button> <button type=button onclick="deleteBill('+x.id+')" class="tool trash" title="Delete bill" aria-label="Delete bill">'+icon('trash')+'</button></article>').join('')||'<p>No saved bills yet.</p>')
+ +'<div class="row foot"><button type=button onclick="exportCsv(true)">Download CSV</button><button type=button onclick="backup()">Backup</button></div><label>Restore<input type=file accept=".json" onchange="restore(this.files[0])"></label>')}
+function filterHistory(){const q=dlg.querySelector('input[type=search]').value.toLowerCase(),s=dlg.querySelector('select').value;for(const el of dlg.querySelectorAll('article'))el.hidden=!el.textContent.toLowerCase().includes(q)||!!s&&el.dataset.s!=s}
+function openInvoice(id,i){openBill(byId(id));setTimeout(()=>review(i))}
+function copySaved(id){const x=structuredClone(byId(id));openBill({...x,id:Date.now(),pay:[],ref:'',status:'open',rev:0,biz:null,invs:x.people.map(()=>null)});lastSaved='';save();undoStack=[];undoBtn()}
+function deleteBill(id){const x=byId(id);if(!confirm('Delete “'+(x.title||'Untitled bill')+'”'+(x.status=='final'?' and its invoices '+x.invs.map(v=>v.no).join(', '):'')+'? This can’t be undone.'))return;db=db.filter(y=>y.id!==id);write(KEY,db);if(b.id===id)openBill(fresh());historyBox()}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function csvRows(){const c=calculate(),f=n=>(n/100).toFixed(2),U=amountsIn(c.alloc,'USD'),M=amountsIn(c.alloc,'MVR'),pair=n=>[f(convert(n,b.cur,'USD')),f(convert(n,b.cur,'MVR'))],rows=[]
+ b.people.forEach((n,i)=>{const start=[b.title,b.ref,contextLine(),c.issues.length?'Needs attention':statusOf(b),b.invs[i]?.no||'',n]
+  c.parts.forEach((a,j)=>{if(a[i])rows.push([...start,'Item',tag(b.items[j]),shareNote(b.items[j],i)||'whole item',...pair(a[i])])})
+  rows.push([...start,'Total','',methods[b.method],f(U[i]),f(M[i])])
+  b.pay.forEach((p,j)=>{if(c.payShares[j][i])rows.push([...start,'Payment',[p.date,p.via,p.ref].filter(Boolean).join(' '),payNames[payIndex(p.to)]||'one split',...pair(c.payShares[j][i])])})
+  rows.push([...start,'Balance','','',...pair(c.alloc[i]-c.paid[i])])});return rows}
+function exportCsv(all){const keep=[b,view],rows=[['Booking','Reference','Details','Status','Invoice','Party','Line','Description','Method','Amount USD','Amount MVR']]
+ for(const x of all?db.filter(x=>x.ready):[b]){b=x;view=b.cur;rows.push(...csvRows())}[b,view]=keep
+ const cell=v=>{v=String(v);if(/^[=+\-@\t]/.test(v)&&!/^-?\d+(\.\d+)?$/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
+ download(all?'Splitnote-all.csv':'Splitnote-'+(b.title||'bill').replace(/[^\p{L}\d]+/gu,'-')+'.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')}
+function backup(){download('Splitnote-backup.json',JSON.stringify({version:2,settings:loadSettings(),bills:db}),'application/json')}
+async function restore(file){if(!file)return;let bills,st;try{const a=JSON.parse(await file.text());bills=(Array.isArray(a)?a:a.bills).map(clean);st=a.settings?cleanSettings(a.settings):null;if(!bills.length&&!st)throw Error()}catch{return alert('Choose a valid Splitnote backup.')}
+ bills=[...new Map(bills.map(x=>[x.id,x])).values()];const have=new Set(db.map(x=>x.id)),same=bills.filter(x=>have.has(x.id))
+ if(same.length&&!confirm(same.length+' of these bills already exist here. Replace them with the backup? Cancel keeps yours and adds only the others.'))bills=bills.filter(x=>!have.has(x.id))
+ const ids=new Set(bills.map(x=>x.id));db=[...bills,...db.filter(x=>!ids.has(x.id))];write(KEY,db)
+ if(st&&confirm('Also restore the business profile and defaults from this backup?')){st.next=Math.max(st.next,loadSettings().next);S=st;saveSettings()}
+ const cur=byId(b.id);if(cur)openBill(cur);historyBox();toast(bills.length+' bills restored')}
+
+S=loadSettings();db=loadBills();openBill(fresh())
+</script></html>
